@@ -1,0 +1,97 @@
+<div class="stall-details-page">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="location-field">
+      <mat-label>Location</mat-label>
+      <mat-select [ngModel]="selectedLocationId()" (ngModelChange)="onLocationChange($event)"
+                  [disabled]="locationsLoading()">
+        @for (loc of locations(); track loc.hertzLocationCode) {
+          <mat-option [value]="loc.hertzLocationCode">
+            {{ loc.hertzLocationCode }} &ndash; {{ loc.displayName }}
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Filter by name or stall</mat-label>
+      <input matInput [ngModel]="filterText()" (ngModelChange)="filterText.set($event)"
+             [disabled]="!selectedLocationId()" />
+    </mat-form-field>
+
+    <span class="spacer"></span>
+
+    <button mat-button (click)="refresh()" [disabled]="!selectedLocationId() || loading()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+    <button mat-raised-button color="primary" (click)="openCreateDialog()" [disabled]="!selectedLocationId()">
+      <mat-icon>add</mat-icon>
+      Add Stall
+    </button>
+  </div>
+
+  @if (!selectedLocationId()) {
+    <div class="state-row">Select a location to view stall assignments.</div>
+  } @else if (loading()) {
+    <div class="state-row">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  } @else if (error()) {
+    <div class="state-row error">{{ error() }}</div>
+  } @else {
+    <table mat-table [dataSource]="filteredStalls()" class="stalls-table">
+      <ng-container matColumnDef="customerName">
+        <th mat-header-cell *matHeaderCellDef>Customer Name</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.customerName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="stall">
+        <th mat-header-cell *matHeaderCellDef>Stall</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.stall }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="ra">
+        <th mat-header-cell *matHeaderCellDef>RA</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.ra }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="oneClub">
+        <th mat-header-cell *matHeaderCellDef>One Club #</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.oneClub }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="arrivalDate">
+        <th mat-header-cell *matHeaderCellDef>Arrival Date</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.arrivalDate }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="arrivalTime">
+        <th mat-header-cell *matHeaderCellDef>Arrival Time</th>
+        <td mat-cell *matCellDef="let stall">{{ stall.arrivalTime }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let stall">
+          @if (pendingKey() === rowKey(stall)) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            <button mat-icon-button matTooltip="Edit" (click)="openEditDialog(stall)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Delete" (click)="deleteStall(stall)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    @if (filteredStalls().length === 0) {
+      <div class="state-row">No stall assignments for this location.</div>
+    }
+  }
+</div>

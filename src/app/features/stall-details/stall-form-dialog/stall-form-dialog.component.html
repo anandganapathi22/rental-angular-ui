@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>{{ data.mode === 'create' ? 'Add Stall Assignment' : 'Edit Stall Assignment' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>Customer Name</mat-label>
+      <input matInput formControlName="customerName" required />
+      @if (data.mode === 'edit') {
+        <mat-hint>Customer name and One Club # identify the record and cannot be changed.</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>One Club #</mat-label>
+      <input matInput formControlName="oneClub" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Stall</mat-label>
+      <input matInput formControlName="stall" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>RA</mat-label>
+      <input matInput formControlName="ra" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Arrival Date</mat-label>
+      <input matInput formControlName="arrivalDate" placeholder="e.g. 23-JUL" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Arrival Time</mat-label>
+      <input matInput formControlName="arrivalTime" placeholder="e.g. 14:30" />
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+      {{ data.mode === 'create' ? 'Add' : 'Save' }}
+    </button>
+  </mat-dialog-actions>
+</form>

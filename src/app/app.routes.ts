@@ -19,6 +19,11 @@ export const routes: Routes = [
       {
         path: 'locations',
         loadComponent: () => import('./features/locations/locations.component').then((m) => m.LocationsComponent)
+      },
+      {
+        path: 'stall-details',
+        loadComponent: () =>
+          import('./features/stall-details/stall-details.component').then((m) => m.StallDetailsComponent)
       }
     ]
   },
