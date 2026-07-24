@@ -1,12 +1,4 @@
-<mat-toolbar color="primary">
-  <span>Rental Apps</span>
-  <span class="spacer"></span>
-  @if (username()) {
-    <span class="user">{{ username() }} ({{ role() }})</span>
-  }
-  <button mat-button (click)="logout()">Logout</button>
-</mat-toolbar>
-
 <div class="content">
-  <p>You're signed in. This is a placeholder home screen.</p>
+  <p>Welcome{{ username() ? ', ' + username() : '' }}.</p>
+  <a mat-raised-button color="primary" routerLink="/locations">View Locations</a>
 </div>

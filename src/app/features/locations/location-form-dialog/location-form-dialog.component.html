@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>{{ data.mode === 'create' ? 'Add Location' : 'Edit Location' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>Hertz Location Code</mat-label>
+      <input matInput formControlName="hertzLocationCode" maxlength="20" required />
+      @if (data.mode === 'edit') {
+        <mat-hint>Location codes cannot be changed after creation.</mat-hint>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Display Name</mat-label>
+      <input matInput formControlName="displayName" required />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Time Zone</mat-label>
+      <input matInput formControlName="timeZone" placeholder="e.g. America/Los_Angeles" required />
+      <mat-hint>IANA time zone identifier</mat-hint>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="cancel()">Cancel</button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid">
+      {{ data.mode === 'create' ? 'Add' : 'Save' }}
+    </button>
+  </mat-dialog-actions>
+</form>

@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span class="brand">Rental Apps</span>
+  <nav class="nav-links">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a routerLink="/locations" routerLinkActive="active">Locations</a>
+  </nav>
+  <span class="spacer"></span>
+  @if (username()) {
+    <span class="user">{{ username() }} ({{ role() }})</span>
+  }
+  <button mat-button (click)="logout()">Logout</button>
+</mat-toolbar>
+
+<router-outlet></router-outlet>

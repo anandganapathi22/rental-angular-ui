@@ -2,31 +2,37 @@
   "/auth/**": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   },
   "/admin/**": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   },
   "/StallDetails": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   },
   "/StallDetails2": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   },
   "/AdhocChanges": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   },
   "/actuator/**": {
     "target": "http://localhost:8080",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "headers": { "Origin": "http://localhost:8080" }
   }
 }

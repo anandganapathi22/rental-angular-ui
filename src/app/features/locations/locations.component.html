@@ -1,0 +1,67 @@
+<div class="locations-page">
+  <div class="toolbar">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Filter by code or name</mat-label>
+      <input matInput [ngModel]="filterText()" (ngModelChange)="filterText.set($event)" />
+    </mat-form-field>
+
+    <span class="spacer"></span>
+
+    <button mat-button (click)="refresh()" [disabled]="loading()">
+      <mat-icon>refresh</mat-icon>
+      Refresh
+    </button>
+    <button mat-raised-button color="primary" (click)="openCreateDialog()">
+      <mat-icon>add</mat-icon>
+      Add Location
+    </button>
+  </div>
+
+  @if (loading()) {
+    <div class="state-row">
+      <mat-spinner diameter="32"></mat-spinner>
+    </div>
+  } @else if (error()) {
+    <div class="state-row error">{{ error() }}</div>
+  } @else {
+    <table mat-table [dataSource]="filteredLocations()" class="locations-table">
+      <ng-container matColumnDef="hertzLocationCode">
+        <th mat-header-cell *matHeaderCellDef>Code</th>
+        <td mat-cell *matCellDef="let loc">{{ loc.hertzLocationCode }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="displayName">
+        <th mat-header-cell *matHeaderCellDef>Display Name</th>
+        <td mat-cell *matCellDef="let loc">{{ loc.displayName }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="timeZone">
+        <th mat-header-cell *matHeaderCellDef>Time Zone</th>
+        <td mat-cell *matCellDef="let loc">{{ loc.timeZone }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let loc">
+          @if (pendingCode() === loc.hertzLocationCode) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            <button mat-icon-button matTooltip="Edit" (click)="openEditDialog(loc)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button matTooltip="Delete" (click)="deleteLocation(loc)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          }
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+
+    @if (filteredLocations().length === 0) {
+      <div class="state-row">No locations match your filter.</div>
+    }
+  }
+</div>

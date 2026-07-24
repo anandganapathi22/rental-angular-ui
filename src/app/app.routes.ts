@@ -9,8 +9,18 @@ export const routes: Routes = [
   },
   {
     path: '',
-    loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent),
-    canActivate: [authGuard]
+    loadComponent: () => import('./layout/shell/shell.component').then((m) => m.ShellComponent),
+    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        loadComponent: () => import('./features/home/home.component').then((m) => m.HomeComponent)
+      },
+      {
+        path: 'locations',
+        loadComponent: () => import('./features/locations/locations.component').then((m) => m.LocationsComponent)
+      }
+    ]
   },
   { path: '**', redirectTo: '' }
 ];

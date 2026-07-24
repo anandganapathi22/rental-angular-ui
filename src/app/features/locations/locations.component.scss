@@ -1,0 +1,33 @@
+.locations-page {
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.search-field {
+  width: 320px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.state-row {
+  display: flex;
+  justify-content: center;
+  padding: 32px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.state-row.error {
+  color: var(--mat-sys-error, #b3261e);
+}
+
+.locations-table {
+  width: 100%;
+}
