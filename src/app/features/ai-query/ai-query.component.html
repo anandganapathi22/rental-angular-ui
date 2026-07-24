@@ -1,0 +1,65 @@
+<div class="ai-query-page">
+  <mat-card class="query-card">
+    <mat-card-header>
+      <mat-card-title>Customer Data AI Query</mat-card-title>
+      <mat-card-subtitle>Ask questions about stall assignments, duplicates, and recent errors.</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="ask()" class="query-form">
+        <mat-form-field appearance="outline">
+          <mat-label>Location</mat-label>
+          <mat-select formControlName="locationId" [disabled]="locationsLoading()">
+            @for (loc of locations(); track loc.hertzLocationCode) {
+              <mat-option [value]="loc.hertzLocationCode">
+                {{ loc.hertzLocationCode }} &ndash; {{ loc.displayName }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-radio-group formControlName="modelProvider" class="provider-group">
+          <mat-radio-button value="ollama">Ollama (local)</mat-radio-button>
+          <mat-radio-button value="openai">ChatGPT</mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Question</mat-label>
+          <textarea matInput formControlName="question" rows="3"
+                    placeholder="e.g. How many customers are checked in? Are there duplicate rental agreements?"
+                    required></textarea>
+        </mat-form-field>
+
+        @if (error()) {
+          <p class="error">{{ error() }}</p>
+        }
+
+        <button mat-raised-button color="primary" type="submit" class="submit-button"
+                [disabled]="form.invalid || submitting()">
+          @if (submitting()) {
+            <mat-spinner diameter="20"></mat-spinner>
+          } @else {
+            <span>Ask</span>
+          }
+        </button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="history">
+    @for (entry of history(); track $index) {
+      <mat-card class="answer-card">
+        <mat-card-header>
+          <mat-card-title>{{ entry.question }}</mat-card-title>
+          <mat-card-subtitle>
+            {{ entry.locationId }} &middot; {{ entry.modelProvider }} &middot;
+            {{ entry.recordsUsed }} records &middot; {{ entry.logEventsUsed }} log lines
+          </mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="answer">{{ entry.answer }}</p>
+        </mat-card-content>
+      </mat-card>
+    }
+  </div>
+</div>

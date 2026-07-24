@@ -1,0 +1,42 @@
+.ai-query-page {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.query-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.provider-group {
+  display: flex;
+  gap: 16px;
+  margin: 8px 0 12px;
+}
+
+.error {
+  color: var(--mat-sys-error, #b3261e);
+  font-size: 0.875rem;
+  margin: 0 0 8px;
+}
+
+.submit-button {
+  align-self: flex-start;
+  min-width: 96px;
+  height: 40px;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.answer {
+  white-space: pre-wrap;
+  margin: 0;
+}

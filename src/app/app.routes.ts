@@ -24,6 +24,10 @@ export const routes: Routes = [
         path: 'stall-details',
         loadComponent: () =>
           import('./features/stall-details/stall-details.component').then((m) => m.StallDetailsComponent)
+      },
+      {
+        path: 'ai-query',
+        loadComponent: () => import('./features/ai-query/ai-query.component').then((m) => m.AiQueryComponent)
       }
     ]
   },
