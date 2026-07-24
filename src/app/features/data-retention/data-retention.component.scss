@@ -1,0 +1,29 @@
+.data-retention-page {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 720px;
+}
+
+.retention-form {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error {
+  color: var(--mat-sys-error, #b3261e);
+  font-size: 0.875rem;
+  margin: 0 0 8px;
+}
+
+.submit-button {
+  align-self: flex-start;
+  min-width: 160px;
+  height: 40px;
+}
+
+.deleted-table {
+  width: 100%;
+}

@@ -28,6 +28,11 @@ export const routes: Routes = [
       {
         path: 'ai-query',
         loadComponent: () => import('./features/ai-query/ai-query.component').then((m) => m.AiQueryComponent)
+      },
+      {
+        path: 'data-retention',
+        loadComponent: () =>
+          import('./features/data-retention/data-retention.component').then((m) => m.DataRetentionComponent)
       }
     ]
   },
